@@ -10,7 +10,7 @@ Ademas de incluir bibliotecas de alto nivel como concurrent.futures.
 
 El módulo threading en Python permite la creación de hilos de ejecución dentro de un único proceso. Aunque similar al modelo de hilos de Java, debido al Global Interpreter Lock (GIL) de Python, el verdadero paralelismo no se puede lograr con threads.
 
-'''python
+```python
 
 import threading
 
@@ -22,7 +22,7 @@ thread = threading.Thread(target=print_numbers)
 thread.start()
 thread.join()
 
-'''
+```
 
 ## 2. Multiprocessing
 El módulo multiprocessing permite la creación de procesos independientes, cada uno con su propio espacio de memoria, lo que evita las limitaciones del GIL y permite un verdadero paralelismo.
