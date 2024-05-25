@@ -27,7 +27,7 @@ thread.join()
 ## 2. Multiprocessing
 El módulo multiprocessing permite la creación de procesos independientes, cada uno con su propio espacio de memoria, lo que evita las limitaciones del GIL y permite un verdadero paralelismo.
 
-'''python
+```python
 
 from multiprocessing import Process
 
@@ -39,12 +39,12 @@ process = Process(target=print_numbers)
 process.start()
 process.join()
 
-'''
+```
 
 ## 3. Asyncio
 El módulo asyncio proporciona soporte para la programación asíncrona, usando corutinas que permiten la concurrencia sin multihilo o multiprocesamiento.
 
-'''python
+```python
 
 import asyncio
 
@@ -55,4 +55,4 @@ async def print_numbers():
 
 asyncio.run(print_numbers())
 
-'''
+```
