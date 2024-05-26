@@ -119,7 +119,6 @@ Asegurarse de que los recursos se distribuyan de manera justa utilizando un pool
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
-
 import time
 
 def task(name):
