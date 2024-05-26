@@ -1,1 +1,7 @@
-Welcome to the Proyecto-de-investigaci-n---Threads- wiki!
+Proyecto de Investigación Threads - Trabajo Grupal
+
+Integrantes:
+
+* López Ítalo
+* Morales Luis 
+* Riofrio Santiago
