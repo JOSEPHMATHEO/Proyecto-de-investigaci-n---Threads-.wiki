@@ -1,6 +1,6 @@
 ## 1. Data Race Condition
 
-Una condición de carrera ocurre cuando dos o más hilos acceden a una variable compartida simultáneamente y al menos uno de ellos realiza una operación de escritura. Esto puede llevar a resultados impredecibles y errores difíciles de rastrear.
+Un Data Race Condition ocurre cuando dos o más hilos acceden a una variable compartida simultáneamente y al menos uno de ellos realiza una operación de escritura. Esto puede llevar a resultados impredecibles y errores difíciles de rastrear.
 
 Cómo evitarlo: Uso de Locks
 Los bloqueos (threading.Lock) aseguran que solo un hilo puede acceder a una sección crítica del código a la vez.
@@ -29,7 +29,7 @@ for thread in threads:
 En este ejemplo, el lock asegura que solo un hilo puede incrementar el contador a la vez, evitando condiciones de carrera.
 
 ## 2. Deadlock
-Un interbloqueo ocurre cuando dos o más hilos se bloquean mutuamente, esperando que el otro libere un recurso que poseen, causando que ninguno de los hilos pueda proceder.
+Un Deadlock ocurre cuando dos o más hilos se bloquean mutuamente, esperando que el otro libere un recurso que poseen, causando que ninguno de los hilos pueda proceder.
 
 Cómo evitarlo: Orden Consistente y Uso de tryLock
 
@@ -61,13 +61,13 @@ t2.join()
 
 ## 3. Livelock
 
-Un livelock ocurre cuando dos o más hilos siguen cambiando de estado en respuesta a los cambios del otro hilo, pero ninguno puede progresar.
+Un Livelock ocurre cuando dos o más hilos siguen cambiando de estado en respuesta a los cambios del otro hilo, pero ninguno puede progresar.
 
 Cómo evitarlo: 
 
 Condiciones de Salida y Temporizadores
 
-Asegurarse de que los hilos no entren en un ciclo infinito de reintentos y usar tiempos de espera y retrasos aleatorios para romper los ciclos de livelock.
+Asegurarse de que los hilos no entren en un ciclo infinito de reintentos y usar tiempos de espera y retrasos aleatorios para romper los ciclos de Livelock.
 
 ```python
 import threading
@@ -109,7 +109,7 @@ for p in philosophers:
 ```
 
 ## 4. Resource Starvation
-La inanición de recursos ocurre cuando ciertos hilos no pueden acceder a los recursos necesarios para continuar su ejecución porque otros hilos los monopolizan.
+El Resource Starvation ocurre cuando ciertos hilos no pueden acceder a los recursos necesarios para continuar su ejecución porque otros hilos los monopolizan.
 
 Cómo evitarlo: 
 
@@ -117,9 +117,9 @@ Uso de Pools de Hilos
 
 Asegurarse de que los recursos se distribuyan de manera justa utilizando un pool de hilos.
 
+```python
 from concurrent.futures import ThreadPoolExecutor
 
-```python
 import time
 
 def task(name):
@@ -134,7 +134,7 @@ with ThreadPoolExecutor(max_workers=2) as executor:
 
 ## 5. Priority Inversion
 
-La inversión de prioridad ocurre cuando un hilo de baja prioridad mantiene un recurso necesario por un hilo de alta prioridad, causando que el hilo de alta prioridad se bloquee mientras espera.
+La Priority Inversion ocurre cuando un hilo de baja prioridad mantiene un recurso necesario por un hilo de alta prioridad, causando que el hilo de alta prioridad se bloquee mientras espera.
 
 Cómo evitarlo: 
 
